@@ -1,0 +1,10 @@
+<p dir="ltr"><strong>② Customize Jenkins 화면</strong></p><p dir="ltr"><strong>Install suggested plugins</strong>를 누르고 설치가 끝날 때까지 5~10분 기다립니다. 일부가 실패해도 <strong>Continue</strong>로 넘어가면 됩니다.</p><p dir="ltr"><strong>③ Create First Admin User 화면</strong></p><p dir="ltr">아이디와 비밀번호를 정해서 입력하고 <strong>Save and Continue</strong>를 누릅니다. <strong>이 정보는 꼭 기억해 두세요.</strong></p><p dir="ltr"><strong>④ Instance Configuration 화면</strong></p><p dir="ltr">그대로 <strong>Save and Finish</strong> → <strong>Start using Jenkins</strong>를 누릅니다.</p><p dir="ltr">✅ <strong>"Jenkins에 오신 것을 환영합니다"</strong> 화면이 나오면 2단계 완료입니다.</p><h3 dir="ltr">3단계. <code dir="ltr">.env</code> 등록</h3><ol dir="ltr"><li>왼쪽 메뉴 <strong>Jenkins 관리</strong> (Manage Jenkins)</li><li><strong>Security</strong> 영역의 <strong>Credentials</strong></li><li>표에서 <strong>System</strong> 클릭 → <strong>Global credentials (unrestricted)</strong> 클릭</li><li>오른쪽 위 <strong>+ Add Credentials</strong></li><li>아래처럼 입력합니다.</li></ol><div dir="ltr"><div>
+항목 | 값
+-- | --
+Kind | Secret file
+Scope | Global (기본값)
+File | 파일 선택 → Mac의 envdir/planpie.env
+ID | planpie-env
+Description | PlanPie dev .env
+
+</div></div><ol dir="ltr" start="4"><li><strong>Save</strong>를 누릅니다.</li></ol><h3 dir="ltr">5단계. 첫 배포</h3><ol dir="ltr"><li>왼쪽 메뉴 <strong>지금 빌드</strong> (Build Now)</li><li>왼쪽 아래 <strong>Build History</strong>에 생긴 <strong>#1</strong> 클릭 → <strong>Console Output</strong></li><li>진행 상황이 실시간으로 표시됩니다. React 빌드 때문에 <strong>10~15분</strong> 걸립니다.</li></ol><p dir="ltr">✅ 마지막 줄에 <strong><code dir="ltr">Finished: SUCCESS</code></strong>가 나오면 성공입니다. 브라우저에서 접속해 보세요(80번 포트는 내 IP로 열려 있습니다).</p><div><div dir="ltr"><div><div><pre>http://13.209.41.48</pre></div></div></div></div><p dir="ltr">❌ <strong><code dir="ltr">Finished: FAILURE</code></strong>가 나오면 Console Output의 <strong>마지막 30줄</strong>을 복사해서 보내주세요.</p><p dir="ltr">어느 단계에서든 화면이 설명과 다르면 알려주세요.</p>
